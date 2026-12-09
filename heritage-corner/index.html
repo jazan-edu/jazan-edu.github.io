@@ -26,6 +26,12 @@
   .card{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(19,90,93,.10);padding:22px 20px;margin-bottom:16px}
   .card h2{margin:0 0 14px;font-size:16.5px;color:var(--teal);display:flex;align-items:center;gap:8px}
   .card h2::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--gold)}
+  .intro{border-top:4px solid var(--gold);font-size:15.5px}
+  .intro p{margin:0 0 8px}
+  .intro p:last-child{margin:0}
+  .intro .greet{font-weight:800;color:var(--teal-d)}
+  .intro .to{font-weight:700}
+  .intro b{color:var(--teal)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .full{grid-column:1/-1}
   label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
@@ -90,6 +96,11 @@
 
 <main>
   <form id="form" novalidate>
+    <div class="card intro">
+      <p class="greet">السلام عليكم ورحمة الله وبركاته،،</p>
+      <p class="to">الزملاء والزميلات مديرو ومديرات المدارس الفضلاء..</p>
+      <p>حرصاً على تعزيز الهوية الوطنية وتوثيق الموروث الثقافي في بيئتنا المدرسية، نأمل منكم التكرم بتعبئة نموذج حصر <b>(الأركان التراثية)</b> في مدارسكم:</p>
+    </div>
     <div class="card">
       <h2>بيانات المدرسة</h2>
       <div class="grid">
