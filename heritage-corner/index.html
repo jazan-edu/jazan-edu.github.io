@@ -36,9 +36,9 @@
   .full{grid-column:1/-1}
   label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
   label.f .req{color:var(--err)}
-  input[type=text],input[type=tel],input[type=number],select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfd;outline:none;transition:border-color .15s,box-shadow .15s}
+  input[type=text],input[type=tel],input[type=number]{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfd;outline:none;transition:border-color .15s,box-shadow .15s}
   input:focus{border-color:var(--teal-l);box-shadow:0 0 0 3px rgba(95,179,168,.22);background:#fff}
-  .bad input,input.bad,select.bad{border-color:var(--err)}
+  .bad input,input.bad{border-color:var(--err)}
   .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
   .msg{font-size:12.5px;color:var(--err);margin-top:4px;display:none}
   .bad .msg{display:block}
@@ -159,17 +159,27 @@
 
 <footer>إدارة الإدارة المدرسية — تعليم جازان</footer>
 
+<datalist id="types-list">
+  <option value="دلال قهوة">
+  <option value="أباريق ومباخر">
+  <option value="أوانٍ فخارية">
+  <option value="أدوات منزلية قديمة">
+  <option value="ملابس وأزياء تراثية">
+  <option value="حُليّ وإكسسوارات تراثية">
+  <option value="أدوات زراعية">
+  <option value="أدوات صيد بحري">
+  <option value="مشغولات خوص وسعف">
+  <option value="أسلحة تراثية (خناجر/جنابي)">
+  <option value="مجسمات تراثية">
+  <option value="صور ووثائق قديمة">
+  <option value="مفروشات وسدو">
+</datalist>
 
 <script>
 /* ضع هنا رابط نشر Google Apps Script (ينتهي بـ /exec) */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwhvgEn8nZgXeDRgNeTu9EgOTzKhaAv5JD7feSJ_AhxBb7vqV7pUqTWlZhPOq_YcvT-/exec';
 
 const DEFAULT_ROWS = 5;
-/* يجب أن تطابق القائمة TYPES في Code.gs — كل نوع عمود مستقل في الجدول */
-const TYPES = ['دلال قهوة','أباريق ومباخر','أوانٍ فخارية','أدوات منزلية قديمة','ملابس وأزياء تراثية',
-  'حُليّ وإكسسوارات تراثية','أدوات زراعية','أدوات صيد بحري','مشغولات خوص وسعف',
-  'أسلحة تراثية (خناجر/جنابي)','مجسمات تراثية','صور ووثائق قديمة','مفروشات وسدو'];
-const OTHER = '__other__';
 const $ = s => document.querySelector(s);
 const rowsEl = $('#rows');
 
@@ -178,8 +188,7 @@ const toLatin = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧�
 function addRow(type = '', count = '') {
   const tr = document.createElement('tr');
   tr.innerHTML = `<td class="n"></td>
-    <td><select class="t"><option value="">— اختر النوع —</option>${TYPES.map(t => `<option>${t}</option>`).join('')}<option value="${OTHER}">أخرى (اكتبه)</option></select>
-      <input type="text" class="o" placeholder="اكتب النوع" maxlength="80" style="display:none;margin-top:6px"></td>
+    <td><input type="text" class="t" list="types-list" placeholder="مثال: دلة قهوة"></td>
     <td class="c"><input type="number" class="q" min="1" step="1" inputmode="numeric" placeholder="0"></td>
     <td class="x"><button type="button" class="del" title="حذف">×</button></td>`;
   tr.querySelector('.t').value = type;
@@ -194,7 +203,7 @@ function renumber() {
 function readRows() {
   return [...rowsEl.rows].map(r => ({
     el: r,
-    type: r.querySelector('.t').value === OTHER ? r.querySelector('.o').value.trim() : r.querySelector('.t').value,
+    type: r.querySelector('.t').value.trim(),
     count: parseInt(toLatin(r.querySelector('.q').value), 10)
   }));
 }
@@ -205,13 +214,6 @@ function updateTotal() {
 }
 
 rowsEl.addEventListener('input', updateTotal);
-rowsEl.addEventListener('change', e => {
-  if (!e.target.classList.contains('t')) return;
-  const o = e.target.parentNode.querySelector('.o');
-  o.style.display = e.target.value === OTHER ? 'block' : 'none';
-  if (e.target.value === OTHER) o.focus();
-  updateTotal();
-});
 rowsEl.addEventListener('click', e => {
   if (!e.target.classList.contains('del')) return;
   e.target.closest('tr').remove();
@@ -247,7 +249,7 @@ function validate() {
     let rowsOk = true;
     rows.forEach(r => {
       const partial = (r.type && !(r.count > 0)) || (!r.type && r.count > 0);
-      r.el.querySelectorAll('input,select').forEach(i => i.classList.toggle('bad', partial));
+      r.el.querySelectorAll('input').forEach(i => i.classList.toggle('bad', partial));
       if (partial) rowsOk = false;
     });
     components = rows.filter(r => r.type && r.count > 0).map(r => ({ type: r.type, count: r.count }));
@@ -262,7 +264,7 @@ $('#form').addEventListener('submit', async e => {
   alertEl.className = 'alert';
   const data = validate();
   if (!data) {
-    const first = document.querySelector('.bad input, input.bad, select.bad');
+    const first = document.querySelector('.bad input, input.bad');
     if (first) first.focus();
     return;
   }
