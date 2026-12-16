@@ -41,19 +41,14 @@
     <h1>حصر شرائح الإنترنت في المدارس</h1>
     <p>الشؤون التعليمية · إدارة الإدارة المدرسية · تعليم جازان</p>
     <div class="bar"></div>
-    <div class="fallback" id="fallback">تأخر التحميل؟ <a id="direct" href="#" target="_top">افتح الصفحة مباشرة</a></div>
+    <div class="fallback" id="fallback">تأخر التحميل؟ <a id="direct" href="https://script.google.com/macros/s/AKfycbwiumOA69l-ZJVfSETGbOs6KFHPDElf3ZV9OJHpDxKTgUGT5ZYXMAj0wu54MLE1IB7w/exec" target="_top">افتح الصفحة مباشرة</a></div>
   </div>
 </div>
-<iframe id="app" title="حصر شرائح الإنترنت في المدارس | تعليم جازان" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbwiumOA69l-ZJVfSETGbOs6KFHPDElf3ZV9OJHpDxKTgUGT5ZYXMAj0wu54MLE1IB7w/exec" title="حصر شرائح الإنترنت في المدارس | تعليم جازان" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<noscript><p style="text-align:center"><a href="https://script.google.com/macros/s/AKfycbwiumOA69l-ZJVfSETGbOs6KFHPDElf3ZV9OJHpDxKTgUGT5ZYXMAj0wu54MLE1IB7w/exec">افتح الصفحة</a></p></noscript>
 <script>
-  /* رابط نشر Google Apps Script (ينتهي بـ /exec) */
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbwiumOA69l-ZJVfSETGbOs6KFHPDElf3ZV9OJHpDxKTgUGT5ZYXMAj0wu54MLE1IB7w/exec';
-
   var loader = document.getElementById('loader');
-  var app = document.getElementById('app');
-  document.getElementById('direct').href = APP_URL;
-  app.addEventListener('load', function () { loader.classList.add('hide'); });
-  app.src = APP_URL;
+  document.getElementById('app').addEventListener('load', function () { loader.classList.add('hide'); });
   setTimeout(function () { document.getElementById('fallback').classList.add('show'); }, 8000);
 </script>
 </body>
